@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Page</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f5f6fa;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .links a {
+      text-decoration: none;
+      color: #000;
+    }
+
+    .main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      color: #1a237e;
+    }
+
+    .counters {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 150px;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h3 {
+      color: #0d47a1;
+      margin: 5px 0;
+    }
+
+    .card p {
+      font-size: 13px;
+    }
+
+    #orders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <h2>Dashboard</h2>
+    <div class="links">
+      <a href="order.html">Customers Orders</a>
+      <a href="Messages.html">Customers Messages</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <h1>Admin Dashboard</h1>
+
+    <div class="counters">
+      <div class="card">
+        <h3 id="total">0</h3>
+        <p>Total</p>
+      </div>
+      <div class="card">
+        <h3 id="pending">0</h3>
+        <p>Pending</p>
+      </div>
+      <div class="card">
+        <h3 id="completed">0</h3>
+        <p>Completed</p>
+      </div>
+    </div>
+
+    <div id="orders"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSy...",
+      authDomain: "new-data-a5539.firebaseapp.com",
+      projectId: "new-data-a5539"
+    });
+
+    const db = getFirestore(app);
+    const q = query(collection(db, "Customer-Order"), orderBy("orderTime", "desc"));
+
+    onSnapshot(q, (snap) => {
+      let total = 0, pending = 0, completed = 0;
+      document.getElementById("orders").innerHTML = "";
+
+      snap.forEach(doc => {
+        const d = doc.data();
+        total++;
+        d.Status === "completed" ? completed++ : pending++;
+      });
+      totalEl.innerText = total;
+      pendingEl.innerText = pending;
+      completedEl.innerText = completed;
+    });
+    const totalEl = document.getElementById("total");
+    const pendingEl = document.getElementById("pending");
+    const completedEl = document.getElementById("completed");
+  </script>
+
+</body>
+
+</html>
